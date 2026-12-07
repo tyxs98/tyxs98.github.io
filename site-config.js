@@ -163,15 +163,24 @@ window.SITE = {
           // 每页显示几行作品：按实际列数 × rowsPerPage 自动算（桌面 2 行 8 件 / 平板 6 件 / 手机 4 件）
           // 想让每页多几行就改这个数字
           rowsPerPage: 2,
+          /* 每个作品的字段：
+               order  后台序号：数字越大越靠前，页面上不显示
+               type   image 图片 / video 视频
+               title  标题（页面显示）
+               tag    右下角小字（品类 · 年份），可以不写
+               cover  图片地址；先接公开图片 API（picsum.photos/seed/…/宽/高，
+                     也可换成每日一图接口如 t.alcy.cc/pc），宽片、长片、方片都能放
+               src    视频地址（type=video 时必填，本地 works/video/ 里的 mp4）
+             换图只要换 cover 里的链接，比例随意，页面会按图片本身的尺寸铺砌 */
           items: [
-            { type: "image", title: "玻璃球体", tag: "渲染 · 2025", cover: "works/img/sphere.jpg" },
-            { type: "video", title: "流动的丝绸", tag: "短片 · 0:08", cover: "works/img/wave.jpg", src: "works/video/video-01.mp4" },
-            { type: "image", title: "棱镜折射", tag: "渲染 · 2025", cover: "works/img/prism2.jpg" },
-            { type: "video", title: "发光的分叉", tag: "短片 · 0:08", cover: "works/img/branch.jpg", src: "works/video/video-02.mp4" },
-            { type: "image", title: "节点之间", tag: "渲染 · 2025", cover: "works/img/network.jpg" },
-            { type: "image", title: "数据带", tag: "渲染 · 2025", cover: "works/img/data.jpg" },
-            { type: "image", title: "机房夜灯", tag: "照片 · 2024", cover: "works/img/server.jpg" },
-            { type: "image", title: "芯片微距", tag: "渲染 · 2025", cover: "works/img/chip.jpg" }
+            { order: 8, type: "image", title: "远山与雾", tag: "随手拍", cover: "https://picsum.photos/seed/rocd08/1920/1080" },
+            { order: 7, type: "image", title: "天光落在海面", tag: "随手拍", cover: "https://picsum.photos/seed/rocd07/1200/1800" },
+            { order: 6, type: "image", title: "旧城午后", tag: "随手拍", cover: "https://picsum.photos/seed/rocd06/1500/1000" },
+            { order: 5, type: "video", title: "流动的丝绸", tag: "短片 · 0:08", cover: "https://picsum.photos/seed/rocd05/1000/1400", src: "works/video/video-01.mp4" },
+            { order: 4, type: "image", title: "光的切片", tag: "随手拍", cover: "https://picsum.photos/seed/rocd04/1000/1000" },
+            { order: 3, type: "image", title: "窗外的雨", tag: "随手拍", cover: "https://picsum.photos/seed/rocd03/1800/760" },
+            { order: 2, type: "video", title: "归途", tag: "短片 · 0:08", cover: "https://picsum.photos/seed/rocd02/900/1300", src: "works/video/video-02.mp4" },
+            { order: 1, type: "image", title: "未命名的清晨", tag: "随手拍", cover: "https://picsum.photos/seed/rocd01/1200/1600" }
           ]
         }
       ]
