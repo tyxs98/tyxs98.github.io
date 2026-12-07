@@ -11,7 +11,7 @@ window.ARTICLE = {
     mark: "R",                                  // Logo 方块里的字
     name: "RocDing",                            // 顶栏品牌名
     backLabel: "回首页",                          // 返回按钮文字
-    backHref: "https://4kf6na4vbkezp.doubao.link/app/app_17kgkp35a01"  // 返回地址（主站）
+    backHref: "../../"  // 返回地址（主站）
   },
 
   /* 2. 主题色（和主站一致） */

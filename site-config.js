@@ -166,70 +166,70 @@ window.SITE = {
               title: "Git 是个时光机：再也不怕改坏了",
               desc: "给文件夹装个存档功能，改废了随时读档。分支、合并、回滚，一次讲明白。",
               image: "images/branch.jpg",
-              href: "https://4kf6na4vbkezp.doubao.link/app/app_17kgq9hgaj2"
+              href: "article/ten/"
             },
             {
               order: 9,
               title: "终端一小时：看着吓人，其实就那几个命令",
               desc: "黑底白字不是玄学。认路、看文件、管道搜索、改权限，用熟了比点鼠标快。",
               image: "images/code.jpg",
-              href: "https://4kf6na4vbkezp.doubao.link/app/app_17kgpnuz58a"
+              href: "article/nine/"
             },
             {
               order: 8,
               title: "改了网页还是老样子？缓存干的",
               desc: "强缓存、协商缓存、no-cache 到底啥意思，还有上线后怎么让新版本立刻生效。",
               image: "images/network.jpg",
-              href: "https://4kf6na4vbkezp.doubao.link/app/app_17kgrd54zwk"
+              href: "article/eight/"
             },
             {
               order: 7,
               title: "正则表达式：一度以为它加密过",
               desc: "那串奇怪符号拆开看是有语法的。集合、次数、分组，再加上几个真实场景。",
               image: "images/prism2.jpg",
-              href: "https://4kf6na4vbkezp.doubao.link/app/app_17kgqe68dkp"
+              href: "article/seven/"
             },
             {
               order: 6,
               title: "给数据库加了索引，怎么还是慢",
               desc: "最左前缀、类型不对、给字段套函数，四个最常见的坑，看看你踩的是哪个。",
               image: "images/data.jpg",
-              href: "https://4kf6na4vbkezp.doubao.link/app/app_17kgqmyc6mr"
+              href: "article/six/"
             },
             {
               order: 5,
               title: "Docker：终于不用再重装环境了",
               desc: "镜像和容器到底啥关系，端口和数据卷怎么配，本地开发怎么一把起全套。",
               image: "images/server.jpg",
-              href: "https://4kf6na4vbkezp.doubao.link/app/app_17kgjy1chve"
+              href: "article/five/"
             },
             {
               order: 4,
               title: "按一下 F12，整个网页随便你翻",
               desc: "八个面板各管一件事：看骨架、抓请求、找卡顿、打断点，都能自己动手。",
               image: "images/sphere.jpg",
-              href: "https://4kf6na4vbkezp.doubao.link/app/app_17kgkx81tga"
+              href: "article/four/"
             },
             {
               order: 3,
               title: "为什么你的代码在别人电脑上跑不起来",
               desc: "十个有九个是依赖版本没对齐。虚拟环境、锁版本、区分开发依赖，三步搞定。",
               image: "images/chip.jpg",
-              href: "https://4kf6na4vbkezp.doubao.link/app/app_17kgm6x0fyq"
+              href: "article/three/"
             },
             {
               order: 2,
               title: "网页为什么越做越慢",
               desc: "先量三个数再动手：最大内容出现多快、页面乱不乱跳、点了多久有反应。",
               image: "images/wave.jpg",
-              href: "https://4kf6na4vbkezp.doubao.link/app/app_17kgkbhdzsu"
+              href: "article/two/"
             },
             {
               order: 1,
               title: "一个密码走天下？迟早出事",
               desc: "不用变成安全专家：一账号一密码、密码管理器、两步验证外加备份码。",
               image: "images/shield.jpg",
-              href: "https://4kf6na4vbkezp.doubao.link/app/app_17kgm14n4vb"
+              href: "article/one/"
             }
           ]
         }
