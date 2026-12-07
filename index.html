@@ -429,7 +429,15 @@ main{max-width:var(--max);margin:0 auto;padding:0 28px 46px;flex:1 0 auto;width:
 .article-row.is-out{display:none}
 
 /* 分页器 */
-.articles-pager{display:flex;align-items:center;justify-content:center;gap:10px;padding:28px 0 8px;flex-wrap:wrap}
+.articles-pager{display:flex;align-items:center;justify-content:center;gap:10px;padding:28px 0 8px}
+.pg-nums{display:flex;align-items:center;gap:8px}
+
+@media (max-width:900px){
+  .articles-pager{gap:8px;padding:22px 0 6px}
+  .pg-nums{gap:6px}
+  .pg-btn,.pg-arrow{min-width:32px;height:32px;padding:0 9px;border-radius:10px;font-size:12.5px}
+  .pg-count{font-size:10px}
+}
 .pg-btn,.pg-arrow{min-width:36px;height:36px;padding:0 11px;border-radius:12px;display:grid;place-items:center;
   border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--muted);
   font-family:inherit;font-size:13px;cursor:pointer;-webkit-appearance:none;appearance:none;
