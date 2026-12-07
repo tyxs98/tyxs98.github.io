@@ -407,6 +407,39 @@ main{max-width:var(--max);margin:0 auto;padding:0 28px 90px}
 .article-row:hover .ar-arrow{color:#fff;transform:rotate(-45deg);
   background:linear-gradient(135deg,rgba(139,92,246,.6),rgba(236,72,153,.45));border-color:transparent}
 
+/* 文章计数 + 折叠 */
+.articles-top{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 6px 12px}
+.articles-num{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.article-row.is-folded{display:none}
+.article-row.ar-new{animation:arIn .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes arIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.articles-foot{display:flex;justify-content:center;padding:26px 0 10px}
+.articles-more{
+  display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);
+  color:var(--muted);font-size:13px;letter-spacing:.04em;cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+  transition:color .3s ease,border-color .3s ease,background .3s ease,box-shadow .3s ease;
+}
+.articles-more:hover{color:#fff;border-color:rgba(255,255,255,.28);
+  background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(236,72,153,.14) 55%,rgba(34,211,238,.16));
+  box-shadow:0 0 26px rgba(139,92,246,.28)}
+.articles-more .am-num{font-size:11px;letter-spacing:.12em;color:var(--faint)}
+.articles-more .am-ico{display:grid;place-items:center;transition:transform .3s ease}
+.articles-more[aria-expanded="true"] .am-ico{transform:rotate(180deg)}
+.articles-more:focus-visible{outline:2px solid var(--a3);outline-offset:3px}
+
+/* 电脑端：文章行加宽、字号放大，读起来更舒展 */
+@media (min-width:1101px){
+  .article-row{grid-template-columns:224px 1fr 40px;gap:30px;padding:24px 8px}
+  .ar-thumb{width:224px;height:140px;border-radius:15px}
+  .ar-title{font-size:19px}
+  .ar-desc{font-size:13.4px;line-height:1.75}
+  .ar-meta{font-size:11px}
+  .ar-arrow{width:38px;height:38px;font-size:14px}
+}
+
+
 /* ============================================================
    10b. 应用跳转卡片
    ============================================================ */
@@ -849,15 +882,33 @@ const BLOCK = {
   articles(b) {
     // order 只在后台配置里用：数字越大越靠前，页面上不显示
     const list = (b.items || []).slice().sort((x, y) => (y.order || 0) - (x.order || 0));
-    return `<div class="articles">${list.map(a => `
-      <a class="article-row reveal" href="${a.href || '#'}">
+    // fold：文章一多就先只显示 initial 篇，点「查看更多」每次多放 step 篇
+    const fold = Object.assign({ initial: 6, step: 6 }, b.fold || {});
+    const total = list.length;
+    const initial = fold.initial > 0 ? Math.min(fold.initial, total) : total;
+    const step = Math.max(1, fold.step || initial);
+    const rows = list.map((a, i) => `
+      <a class="article-row reveal${i >= initial ? ' is-folded' : ''}" href="${a.href || '#'}">
         <span class="ar-thumb">${a.image ? `<img src="${a.image}" alt="${(a.title || '').replace(/"/g, '&quot;')}" loading="lazy">` : ''}</span>
         <span class="ar-main">
           <span class="ar-title">${a.title || ''}</span>
           ${a.desc ? `<span class="ar-desc">${a.desc}</span>` : ''}
         </span>
         <span class="ar-arrow">↗</span>
-      </a>`).join('')}</div>`;
+      </a>`).join('');
+    const more = total > initial ? `
+      <div class="articles-foot">
+        <button class="articles-more" type="button" aria-expanded="false"
+                data-initial="${initial}" data-step="${step}" data-total="${total}">
+          <span class="am-text">查看更多</span>
+          <span class="am-num">还有 ${total - initial} 篇</span>
+          <span class="am-ico" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+      </div>` : '';
+    return `<div class="articles" data-total="${total}">
+      <div class="articles-top"><span class="articles-num">共 ${total} 篇</span></div>
+      ${rows}${more}
+    </div>`;
   },
 
   apps(b) {
@@ -1030,6 +1081,48 @@ document.addEventListener('touchend', e => {
   setActive(TAB_META[next].id);
   history.replaceState(null, '', '#' + TAB_META[next].id);
 }, { passive: true });
+
+/* ---------- 文章折叠：查看更多 ---------- */
+document.getElementById('main').addEventListener('click', e => {
+  const btn = e.target.closest('.articles-more');
+  if (!btn) return;
+  const box = btn.closest('.articles');
+  const rows = Array.from(box.querySelectorAll('.article-row'));
+  const initial = parseInt(btn.dataset.initial, 10) || 6;
+  const step = parseInt(btn.dataset.step, 10) || initial;
+  const total = rows.length;
+  const expanded = btn.getAttribute('aria-expanded') === 'true';
+
+  if (!expanded) {
+    const shown = rows.filter(r => !r.classList.contains('is-folded')).length;
+    rows.slice(shown, shown + step).forEach((r, i) => {
+      r.classList.remove('is-folded');
+      r.classList.add('ar-new');
+      r.classList.add('in');
+      r.style.animationDelay = (i * 55) + 'ms';
+    });
+    const left = rows.filter(r => r.classList.contains('is-folded')).length;
+    btn.setAttribute('aria-expanded', left ? 'false' : 'true');
+    btn.querySelector('.am-text').textContent = left ? '查看更多' : '收起';
+    btn.querySelector('.am-num').textContent = left ? `还有 ${left} 篇` : `已显示全部 ${total} 篇`;
+    if (!left) {
+      // 全部展开：按钮改为收起
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  } else {
+    rows.slice(initial).forEach(r => {
+      r.classList.add('is-folded');
+      r.classList.remove('ar-new');
+    });
+    rows.slice(0, initial).forEach(r => {
+      r.classList.remove('is-folded');
+      r.classList.add('in');
+    });
+    btn.setAttribute('aria-expanded', 'false');
+    btn.querySelector('.am-text').textContent = '查看更多';
+    btn.querySelector('.am-num').textContent = `还有 ${total - initial} 篇`;
+  }
+});
 
 /* ---------- 入场动画 ---------- */
 if (UI.reveal) {
