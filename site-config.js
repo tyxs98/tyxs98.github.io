@@ -160,6 +160,8 @@ window.SITE = {
         },
         {
           type: "works",
+          // 每页显示几件作品，超过就自动分页
+          pageSize: 4,
           items: [
             { type: "image", title: "玻璃球体", tag: "渲染 · 2025", cover: "works/img/sphere.jpg" },
             { type: "video", title: "流动的丝绸", tag: "短片 · 0:08", cover: "works/img/wave.jpg", src: "works/video/video-01.mp4" },
