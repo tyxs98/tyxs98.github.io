@@ -1035,7 +1035,10 @@ const BLOCK = {
   works(b) {
     const items = b.items || [];
     const total = items.length;
-    const size = Math.max(1, b.pageSize || total || 1);
+    // 每页数量由 JS 按实际列数算（列数 × rowsPerPage）；pageSize 填了才强制使用
+    const fixedSize = b.pageSize || 0;
+    const rowsPerPage = b.rowsPerPage || 1;
+    const size = fixedSize || total || 1;
     const pages = Math.max(1, Math.ceil(total / size));
     const esc = v => (v || '').replace(/"/g, '&quot;');
     const cards = items.map((w, i) => {
@@ -1052,7 +1055,7 @@ const BLOCK = {
         </span>
       </button>`;
     }).join('');
-    return `<div class="works-box" data-size="${size}" data-page="1">
+    return `<div class="works-box" data-size="${size}" data-page="1" data-fixed="${fixedSize}" data-rows="${rowsPerPage}">
       <div class="works">${cards}</div>
       <div class="articles-pager works-pager" ${pages <= 1 ? 'hidden' : ''}>
         <button class="pg-arrow wp-prev" type="button" aria-label="上一页">‹</button>
@@ -1311,8 +1314,18 @@ mainEl.addEventListener('click', e => {
 document.querySelectorAll('.articles').forEach(box => paintArticles(box, 1));
 
 /* ---------- 作品分页 ---------- */
+function worksPerPage(box) {
+  const fixed = parseInt(box.dataset.fixed, 10);
+  if (fixed > 0) return fixed;
+  const rows = window.innerWidth <= 900 ? 2 : (parseInt(box.dataset.rows, 10) || 1);
+  const grid = box.querySelector('.works');
+  const tpl = grid ? getComputedStyle(grid).gridTemplateColumns : '';
+  const cols = tpl ? tpl.trim().split(/\s+/).length : 2;
+  return Math.max(1, cols * rows);
+}
+
 function paintWorks(box, page) {
-  const size = parseInt(box.dataset.size, 10) || 4;
+  const size = worksPerPage(box);
   const cards = Array.from(box.querySelectorAll('.work-card'));
   const pages = Math.max(1, Math.ceil(cards.length / size));
   page = Math.min(Math.max(1, page), pages);
@@ -1345,6 +1358,16 @@ mainEl.addEventListener('click', e => {
 });
 
 document.querySelectorAll('.works-box').forEach(box => paintWorks(box, 1));
+let worksResizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(worksResizeTimer);
+  worksResizeTimer = setTimeout(() => {
+    document.querySelectorAll('.works-box').forEach(box => {
+      if (parseInt(box.dataset.fixed, 10) > 0) return;
+      paintWorks(box, parseInt(box.dataset.page, 10) || 1);
+    });
+  }, 180);
+});
 
 /* ---------- 作品灯箱 ---------- */
 const lb = document.getElementById('lightbox');

@@ -119,10 +119,10 @@ window.SITE = {
 
           // value 是大字，label 是下面的解释，2—4 项
           items: [
-            { value: "10", label: "篇随手记" },
-            { value: "4", label: "个格子" },
-            { value: "2019", label: "开始写" },
-            { value: "随缘", label: "更新频率" }
+            { value: "灯一盏", label: "夜里有光" },
+            { value: "字几行", label: "随手记下" },
+            { value: "茶半杯", label: "凉了再热" },
+            { value: "路还长", label: "不急不赶" }
           ]
         },
         {
@@ -160,8 +160,9 @@ window.SITE = {
         },
         {
           type: "works",
-          // 每页显示几件作品，超过就自动分页
-          pageSize: 4,
+          // 每页显示几件作品：默认按「一行」自动算（桌面 4 / 平板 3 / 手机 2），
+          // 想让每页多几行就改 rowsPerPage；这里填数字则强制使用该数量
+          rowsPerPage: 1,
           items: [
             { type: "image", title: "玻璃球体", tag: "渲染 · 2025", cover: "works/img/sphere.jpg" },
             { type: "video", title: "流动的丝绸", tag: "短片 · 0:08", cover: "works/img/wave.jpg", src: "works/video/video-01.mp4" },
