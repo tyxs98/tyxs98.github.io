@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<title>AURORA · 光域</title>
+<title>RocDing · 一个普通人的折腾记录</title>
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
 <style>
@@ -101,10 +101,8 @@ header.site-header{
 }
 .brand{display:flex;align-items:center;gap:11px;flex:none}
 .brand-mark{
-  width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
-  font-size:16px;font-weight:700;letter-spacing:.02em;color:#fff;
-  background:linear-gradient(135deg,var(--a1),var(--a2) 55%,var(--a3));
-  box-shadow:0 0 22px rgba(139,92,246,.55),inset 0 1px 0 rgba(255,255,255,.38);
+  width:36px;height:36px;border-radius:12px;display:block;object-fit:cover;
+  box-shadow:0 0 22px rgba(139,92,246,.55);
 }
 .brand-text{display:flex;flex-direction:column;line-height:1.1}
 .brand-name{font-size:15px;font-weight:600;letter-spacing:.2em}
@@ -676,7 +674,7 @@ body.pointer-fine .spotlight{opacity:1}
 <header class="site-header">
   <div class="nav-inner">
     <a class="brand" href="#home" id="brandLink">
-      <span class="brand-mark" id="brandMark">A</span>
+      <img class="brand-mark" id="brandMark" src="images/favicon-192.png" alt="RocDing" width="36" height="36">
       <span class="brand-text">
         <span class="brand-name" id="brandName">AURORA</span>
         <span class="brand-tag" id="brandTag">光域 · 创意与科技</span>
@@ -695,7 +693,7 @@ body.pointer-fine .spotlight{opacity:1}
 <footer>
   <div class="footer-inner">
     <div class="footer-left">
-      <span class="brand-mark" id="footMark">A</span>
+      <img class="brand-mark" id="footMark" src="images/favicon-192.png" alt="RocDing" width="36" height="36">
       <span class="footer-copy" id="footCopy">© 2026 AURORA</span>
     </div>
     <div class="footer-links" id="footLinks"></div>
@@ -735,8 +733,6 @@ const UI = Object.assign({ showTabBar: true, swipe: true, desktopNav: true, navC
 })();
 
 /* ---------- 品牌与页脚 ---------- */
-document.getElementById('brandMark').textContent = SITE.brand.mark;
-document.getElementById('footMark').textContent = SITE.brand.mark;
 document.getElementById('brandName').textContent = SITE.brand.name;
 document.getElementById('brandTag').textContent = SITE.brand.tagline;
 document.getElementById('footCopy').textContent = SITE.footer.copy;
