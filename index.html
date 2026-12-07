@@ -407,6 +407,80 @@ main{max-width:var(--max);margin:0 auto;padding:0 28px 90px}
 .article-row:hover .ar-arrow{color:#fff;transform:rotate(-45deg);
   background:linear-gradient(135deg,rgba(139,92,246,.6),rgba(236,72,153,.45));border-color:transparent}
 
+/* 文章工具条：搜索 + 模糊/精确 */
+.articles-bar{display:flex;align-items:center;gap:12px;padding:0 6px 14px;flex-wrap:wrap}
+.a-search{position:relative;flex:1 1 280px;display:flex;align-items:center;gap:9px;min-width:0;
+  padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.04);transition:border-color .3s ease,background .3s ease,box-shadow .3s ease}
+.a-search:focus-within{border-color:rgba(139,92,246,.55);background:rgba(255,255,255,.06);
+  box-shadow:0 0 0 3px rgba(139,92,246,.14)}
+.a-search svg{width:15px;height:15px;flex:none;color:var(--faint);stroke:currentColor;fill:none;stroke-width:1.8}
+.a-search input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;
+  font-family:inherit;font-size:13.2px;letter-spacing:.01em}
+.a-search input::placeholder{color:rgba(238,241,255,.38)}
+.a-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);flex:none}
+.seg-btn{padding:7px 14px;border-radius:999px;border:0;background:none;color:var(--faint);
+  font-family:inherit;font-size:11.5px;letter-spacing:.06em;cursor:pointer;-webkit-appearance:none;appearance:none;
+  transition:color .25s ease,background .25s ease}
+.seg-btn.is-on{color:#fff;background:linear-gradient(135deg,rgba(139,92,246,.42),rgba(236,72,153,.24));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.articles-empty{padding:34px 6px;text-align:center;font-size:13px;color:var(--faint);letter-spacing:.04em}
+.article-row.is-out{display:none}
+
+/* 分页器 */
+.articles-pager{display:flex;align-items:center;justify-content:center;gap:10px;padding:28px 0 8px;flex-wrap:wrap}
+.pg-btn,.pg-arrow{min-width:36px;height:36px;padding:0 11px;border-radius:12px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--muted);
+  font-family:inherit;font-size:13px;cursor:pointer;-webkit-appearance:none;appearance:none;
+  transition:color .25s ease,border-color .25s ease,background .25s ease,transform .25s ease}
+.pg-btn:hover,.pg-arrow:hover:not(:disabled){color:#fff;border-color:rgba(255,255,255,.26);transform:translateY(-1px)}
+.pg-btn.is-on{color:#fff;border-color:transparent;
+  background:linear-gradient(135deg,rgba(139,92,246,.55),rgba(236,72,153,.35));box-shadow:0 0 20px rgba(139,92,246,.32)}
+.pg-arrow:disabled{opacity:.32;cursor:not-allowed}
+.pg-count{font-size:11px;letter-spacing:.14em;color:var(--faint)}
+
+/* 作品：图片 / 视频 网格 */
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.work-card{position:relative;display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden;cursor:pointer;
+  border:1px solid rgba(255,255,255,.10);background:#0a0c18;padding:0;text-align:left;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .35s ease,box-shadow .45s ease}
+.work-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.24);box-shadow:0 22px 50px -26px rgba(139,92,246,.75)}
+.work-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.work-card:hover img{transform:scale(1.06)}
+.work-veil{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,6,14,0) 42%,rgba(5,6,14,.82) 100%)}
+.work-meta{position:absolute;left:15px;right:15px;bottom:14px;display:flex;flex-direction:column;gap:5px;pointer-events:none}
+.work-title{font-size:14px;font-weight:600;color:#fff;line-height:1.35}
+.work-tag{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,241,255,.58)}
+.work-play{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(10,12,24,.62);border:1px solid rgba(255,255,255,.22);color:#fff;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.work-play svg{width:11px;height:11px;fill:#fff;stroke:none}
+
+/* 灯箱 */
+.lightbox{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:26px;
+  background:rgba(4,5,12,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.lightbox.is-open{display:grid}
+.lb-body{max-width:min(1080px,92vw);max-height:84vh;border-radius:18px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);background:#07081a;box-shadow:0 40px 90px -30px rgba(0,0,0,.9)}
+.lb-body img,.lb-body video{display:block;max-width:min(1080px,92vw);max-height:84vh;width:auto;height:auto}
+.lb-close{position:fixed;top:20px;right:20px;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
+  color:#fff;font-size:18px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.lb-close:hover{background:rgba(255,255,255,.12)}
+
+@media (max-width:1100px){
+  .works{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .works{grid-template-columns:repeat(2,1fr);gap:10px}
+  .work-title{font-size:12.5px}
+  .articles-bar{gap:10px}
+  .a-search{flex:1 1 100%}
+  .seg{margin-left:auto}
+}
+
+
 /* 文章计数 + 折叠 */
 .articles-top{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 6px 12px}
 .articles-num{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
@@ -559,6 +633,8 @@ body.pointer-fine .spotlight{opacity:1}
 /* ============================================================
    15. 响应式：≤900px 切换为「分页 Tab」模式
    ============================================================ */
+@keyframes pageIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+
 @media (max-width:900px){
   main{padding:0 18px 56px}
   body.tab-mode main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
@@ -660,7 +736,10 @@ body.pointer-fine .spotlight{opacity:1}
 }
 
 @media (min-width:901px){
-  .section.is-active{display:block}
+  body.tab-mode .section{display:none;padding-top:76px}
+  body.tab-mode .section + .section{padding-top:76px}
+  body.tab-mode .section.is-active{display:block;animation:pageIn .5s cubic-bezier(.2,.7,.2,1) both}
+  body.tab-mode footer{padding-top:30px}
 }
 
 /* 超宽屏微调 */
@@ -668,6 +747,14 @@ body.pointer-fine .spotlight{opacity:1}
   :root{--max:1280px}
 }
 </style>
+<link rel="preload" as="image" href="works/img/sphere.jpg">
+<link rel="preload" as="image" href="works/img/wave.jpg">
+<link rel="preload" as="image" href="works/img/prism2.jpg">
+<link rel="preload" as="image" href="works/img/branch.jpg">
+<link rel="preload" as="image" href="works/img/network.jpg">
+<link rel="preload" as="image" href="works/img/data.jpg">
+<link rel="preload" as="image" href="works/img/server.jpg">
+<link rel="preload" as="image" href="works/img/chip.jpg">
 <link rel="preload" as="image" href="images/portrait.jpg">
 <link rel="preload" as="image" href="images/branch.jpg">
 <link rel="preload" as="image" href="images/code.jpg">
@@ -738,6 +825,11 @@ body.pointer-fine .spotlight{opacity:1}
   <div class="tabbar-inner" id="tabbarInner"></div>
 </div>
 
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="作品预览">
+  <button class="lb-close" id="lbClose" type="button" aria-label="关闭">×</button>
+  <div class="lb-body" id="lbBody"></div>
+</div>
+
 <script src="site-config.js"></script>
 <script>
 /* ============================================================
@@ -750,7 +842,7 @@ if (!SITE || !SITE.sections) {
   throw new Error('site-config.js missing');
 }
 const SECTIONS = SITE.sections.filter(s => !s.hidden);
-const UI = Object.assign({ showTabBar: true, swipe: true, desktopNav: true, navCta: true, reveal: true }, SITE.ui || {});
+const UI = Object.assign({ showTabBar: true, swipe: true, desktopNav: true, desktopPaged: true, navCta: true, reveal: true }, SITE.ui || {});
 
 /* ============================================================
    以下是渲染逻辑，通常不需要修改
@@ -882,33 +974,64 @@ const BLOCK = {
   articles(b) {
     // order 只在后台配置里用：数字越大越靠前，页面上不显示
     const list = (b.items || []).slice().sort((x, y) => (y.order || 0) - (x.order || 0));
-    // fold：文章一多就先只显示 initial 篇，点「查看更多」每次多放 step 篇
-    const fold = Object.assign({ initial: 6, step: 6 }, b.fold || {});
     const total = list.length;
-    const initial = fold.initial > 0 ? Math.min(fold.initial, total) : total;
-    const step = Math.max(1, fold.step || initial);
-    const rows = list.map((a, i) => `
-      <a class="article-row reveal${i >= initial ? ' is-folded' : ''}" href="${a.href || '#'}">
-        <span class="ar-thumb">${a.image ? `<img src="${a.image}" alt="${(a.title || '').replace(/"/g, '&quot;')}" loading="lazy">` : ''}</span>
+    // pageSize：每页几条，多了就自动分页（第一页 / 第二页 …）
+    const size = Math.max(1, b.pageSize || 6);
+    const pages = Math.max(1, Math.ceil(total / size));
+    const esc = v => (v || '').replace(/"/g, '&quot;');
+    const rows = list.map((a, i) => {
+      const hay = ((a.title || '') + ' ' + (a.desc || '')).toLowerCase();
+      return `
+      <a class="article-row reveal${i >= size ? ' is-out' : ''}" href="${a.href || '#'}" data-s="${esc(hay)}">
+        <span class="ar-thumb">${a.image ? `<img src="${a.image}" alt="${esc(a.title)}" loading="lazy">` : ''}</span>
         <span class="ar-main">
           <span class="ar-title">${a.title || ''}</span>
           ${a.desc ? `<span class="ar-desc">${a.desc}</span>` : ''}
         </span>
         <span class="ar-arrow">↗</span>
-      </a>`).join('');
-    const more = total > initial ? `
-      <div class="articles-foot">
-        <button class="articles-more" type="button" aria-expanded="false"
-                data-initial="${initial}" data-step="${step}" data-total="${total}">
-          <span class="am-text">查看更多</span>
-          <span class="am-num">还有 ${total - initial} 篇</span>
-          <span class="am-ico" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
-        </button>
-      </div>` : '';
-    return `<div class="articles" data-total="${total}">
-      <div class="articles-top"><span class="articles-num">共 ${total} 篇</span></div>
-      ${rows}${more}
+      </a>`;
+    }).join('');
+    return `<div class="articles" data-size="${size}" data-page="1" data-mode="fuzzy" data-q="">
+      <div class="articles-bar">
+        <label class="a-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+          <input class="a-search-input" type="search" placeholder="搜标题或摘要，输入即筛" aria-label="搜索文章">
+        </label>
+        <div class="seg" role="group" aria-label="搜索方式">
+          <button class="seg-btn is-on" type="button" data-mode="fuzzy">模糊</button>
+          <button class="seg-btn" type="button" data-mode="exact">精确</button>
+        </div>
+        <span class="articles-num">共 ${total} 篇</span>
+      </div>
+      ${rows}
+      <p class="articles-empty" hidden>没有匹配的文章，换个词试试</p>
+      <div class="articles-pager" ${pages <= 1 ? 'hidden' : ''}>
+        <button class="pg-arrow pg-prev" type="button" aria-label="上一页">‹</button>
+        <span class="pg-nums">${Array.from({ length: pages }, (_, i) => `<button class="pg-btn${i === 0 ? ' is-on' : ''}" type="button" data-pg="${i + 1}" aria-current="${i === 0}">${i + 1}</button>`).join('')}</span>
+        <button class="pg-arrow pg-next" type="button" aria-label="下一页">›</button>
+        <span class="pg-count">1 / ${pages}</span>
+      </div>
     </div>`;
+  },
+
+  works(b) {
+    const items = b.items || [];
+    const esc = v => (v || '').replace(/"/g, '&quot;');
+    const cards = items.map(w => {
+      const isVideo = w.type === 'video';
+      return `
+      <button class="work-card reveal" type="button" data-type="${isVideo ? 'video' : 'image'}"
+              data-src="${esc(isVideo ? w.src : w.cover)}" data-cover="${esc(w.cover)}" data-title="${esc(w.title)}">
+        <img src="${esc(w.cover)}" alt="${esc(w.title)}" loading="lazy">
+        <span class="work-veil"></span>
+        ${isVideo ? '<span class="work-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>' : ''}
+        <span class="work-meta">
+          <span class="work-title">${w.title || ''}</span>
+          ${w.tag ? `<span class="work-tag">${w.tag}</span>` : ''}
+        </span>
+      </button>`;
+    }).join('');
+    return `<div class="works">${cards}</div>`;
   },
 
   apps(b) {
@@ -1017,7 +1140,8 @@ function setActive(id, opts = {}) {
 
 function applyMode() {
   isMobile = mq.matches;
-  tabMode = isMobile && UI.showTabBar;
+  // 手机看 showTabBar，电脑看 desktopPaged：两者都表示「一次只显示一个栏目」
+  tabMode = isMobile ? UI.showTabBar : UI.desktopPaged;
   document.body.classList.toggle('tab-mode', tabMode);
   if (tabMode) {
     setActive(activeId, { silent: true });
@@ -1038,15 +1162,16 @@ tabEls.forEach(t => {
 
 /* ---------- 顶部导航点击 ---------- */
 navEls.forEach(n => {
-  n.addEventListener('click', () => {
-    if (tabMode) { setActive(n.dataset.id); return; }
-    n.classList.add('active');
+  n.addEventListener('click', e => {
+    e.preventDefault();
+    setActive(n.dataset.id);
+    history.replaceState(null, '', '#' + n.dataset.id);
   });
 });
 
 /* ---------- 桌面滚动高亮 ---------- */
 function updateActiveByScroll() {
-  if (isMobile) return;
+  if (isMobile || tabMode) return;
   const offset = 120;
   let current = SECTION_META[0].id;
   sectionEls.forEach(s => {
@@ -1082,46 +1207,126 @@ document.addEventListener('touchend', e => {
   history.replaceState(null, '', '#' + TAB_META[next].id);
 }, { passive: true });
 
-/* ---------- 文章折叠：查看更多 ---------- */
-document.getElementById('main').addEventListener('click', e => {
-  const btn = e.target.closest('.articles-more');
-  if (!btn) return;
-  const box = btn.closest('.articles');
+/* ---------- 文章搜索 + 分页 ---------- */
+function articleMatches(box) {
+  const q = (box.dataset.q || '').trim();
+  const mode = box.dataset.mode || 'fuzzy';
   const rows = Array.from(box.querySelectorAll('.article-row'));
-  const initial = parseInt(btn.dataset.initial, 10) || 6;
-  const step = parseInt(btn.dataset.step, 10) || initial;
-  const total = rows.length;
-  const expanded = btn.getAttribute('aria-expanded') === 'true';
-
-  if (!expanded) {
-    const shown = rows.filter(r => !r.classList.contains('is-folded')).length;
-    rows.slice(shown, shown + step).forEach((r, i) => {
-      r.classList.remove('is-folded');
-      r.classList.add('ar-new');
-      r.classList.add('in');
-      r.style.animationDelay = (i * 55) + 'ms';
-    });
-    const left = rows.filter(r => r.classList.contains('is-folded')).length;
-    btn.setAttribute('aria-expanded', left ? 'false' : 'true');
-    btn.querySelector('.am-text').textContent = left ? '查看更多' : '收起';
-    btn.querySelector('.am-num').textContent = left ? `还有 ${left} 篇` : `已显示全部 ${total} 篇`;
-    if (!left) {
-      // 全部展开：按钮改为收起
-      btn.setAttribute('aria-expanded', 'true');
-    }
-  } else {
-    rows.slice(initial).forEach(r => {
-      r.classList.add('is-folded');
-      r.classList.remove('ar-new');
-    });
-    rows.slice(0, initial).forEach(r => {
-      r.classList.remove('is-folded');
-      r.classList.add('in');
-    });
-    btn.setAttribute('aria-expanded', 'false');
-    btn.querySelector('.am-text').textContent = '查看更多';
-    btn.querySelector('.am-num').textContent = `还有 ${total - initial} 篇`;
+  if (!q) return rows;
+  if (mode === 'exact') {
+    return rows.filter(r => (r.dataset.s || '').includes(q));
   }
+  const toks = q.split(/[\s,，、;；]+/).filter(Boolean);
+  return rows.filter(r => toks.some(t => (r.dataset.s || '').includes(t)));
+}
+
+function paintArticles(box, page) {
+  const size = parseInt(box.dataset.size, 10) || 6;
+  const rows = Array.from(box.querySelectorAll('.article-row'));
+  const matched = articleMatches(box);
+  const q = (box.dataset.q || '').trim();
+  const pages = Math.max(1, Math.ceil(matched.length / size));
+  page = Math.min(Math.max(1, page), pages);
+  box.dataset.page = page;
+
+  rows.forEach(r => r.classList.add('is-out'));
+  matched.slice((page - 1) * size, page * size).forEach(r => {
+    r.classList.remove('is-out');
+    r.classList.add('in');
+  });
+
+  box.querySelector('.articles-num').textContent = q ? `找到 ${matched.length} 篇` : `共 ${rows.length} 篇`;
+  box.querySelector('.articles-empty').hidden = matched.length > 0;
+
+  const pager = box.querySelector('.articles-pager');
+  const nums = box.querySelector('.pg-nums');
+  nums.innerHTML = Array.from({ length: pages }, (_, i) =>
+    `<button class="pg-btn${i + 1 === page ? ' is-on' : ''}" type="button" data-pg="${i + 1}" aria-current="${i + 1 === page}">${i + 1}</button>`
+  ).join('');
+  box.querySelector('.pg-prev').disabled = page <= 1;
+  box.querySelector('.pg-next').disabled = page >= pages;
+  box.querySelector('.pg-count').textContent = `${page} / ${pages}`;
+  pager.hidden = matched.length === 0 || (pages <= 1 && !q);
+}
+
+const mainEl = document.getElementById('main');
+
+mainEl.addEventListener('input', e => {
+  const input = e.target.closest('.a-search-input');
+  if (!input) return;
+  const box = input.closest('.articles');
+  box.dataset.q = input.value.trim().toLowerCase();
+  paintArticles(box, 1);
+});
+
+mainEl.addEventListener('click', e => {
+  const seg = e.target.closest('.seg-btn');
+  if (seg) {
+    const box = seg.closest('.articles');
+    box.dataset.mode = seg.dataset.mode;
+    box.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('is-on', b === seg));
+    paintArticles(box, 1);
+    return;
+  }
+
+  const nav = e.target.closest('.pg-btn, .pg-prev, .pg-next');
+  if (!nav) return;
+  const box = nav.closest('.articles');
+  if (nav.classList.contains('pg-prev')) paintArticles(box, (parseInt(box.dataset.page, 10) || 1) - 1);
+  else if (nav.classList.contains('pg-next')) paintArticles(box, (parseInt(box.dataset.page, 10) || 1) + 1);
+  else paintArticles(box, parseInt(nav.dataset.pg, 10) || 1);
+  const top = box.getBoundingClientRect().top + window.scrollY - 96;
+  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+});
+
+document.querySelectorAll('.articles').forEach(box => paintArticles(box, 1));
+
+/* ---------- 作品灯箱 ---------- */
+const lb = document.getElementById('lightbox');
+const lbBody = document.getElementById('lbBody');
+let lbVideo = null;
+
+function closeLightbox() {
+  lb.classList.remove('is-open');
+  lb.setAttribute('aria-hidden', 'true');
+  if (lbVideo) { lbVideo.pause(); lbVideo = null; }
+  lbBody.innerHTML = '';
+  document.body.style.overflow = '';
+}
+function openLightbox(card) {
+  const type = card.dataset.type;
+  const src = card.dataset.src;
+  if (!src) return;
+  lbBody.innerHTML = '';
+  lbVideo = null;
+  if (type === 'video') {
+    const v = document.createElement('video');
+    v.src = src;
+    if (card.dataset.cover) v.poster = card.dataset.cover;
+    v.controls = true;
+    v.autoplay = true;
+    v.playsInline = true;
+    v.loop = false;
+    lbBody.appendChild(v);
+    lbVideo = v;
+  } else {
+    const img = new Image();
+    img.src = src;
+    img.alt = card.dataset.title || '';
+    lbBody.appendChild(img);
+  }
+  lb.classList.add('is-open');
+  lb.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+document.addEventListener('click', e => {
+  const card = e.target.closest('.work-card');
+  if (card) { openLightbox(card); return; }
+  if (e.target.closest('#lbClose')) { closeLightbox(); return; }
+  if (e.target === lb) closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLightbox();
 });
 
 /* ---------- 入场动画 ---------- */
