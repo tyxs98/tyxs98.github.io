@@ -160,9 +160,9 @@ window.SITE = {
         },
         {
           type: "works",
-          // 每页显示几件作品：默认按「一行」自动算（桌面 4 / 平板 3 / 手机 2），
-          // 想让每页多几行就改 rowsPerPage；这里填数字则强制使用该数量
-          rowsPerPage: 1,
+          // 每页显示几行作品：按实际列数 × rowsPerPage 自动算（桌面 2 行 8 件 / 平板 6 件 / 手机 4 件）
+          // 想让每页多几行就改这个数字
+          rowsPerPage: 2,
           items: [
             { type: "image", title: "玻璃球体", tag: "渲染 · 2025", cover: "works/img/sphere.jpg" },
             { type: "video", title: "流动的丝绸", tag: "短片 · 0:08", cover: "works/img/wave.jpg", src: "works/video/video-01.mp4" },

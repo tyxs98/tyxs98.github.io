@@ -1317,7 +1317,7 @@ document.querySelectorAll('.articles').forEach(box => paintArticles(box, 1));
 function worksPerPage(box) {
   const fixed = parseInt(box.dataset.fixed, 10);
   if (fixed > 0) return fixed;
-  const rows = window.innerWidth <= 900 ? 2 : (parseInt(box.dataset.rows, 10) || 1);
+  const rows = window.innerWidth <= 900 ? 2 : (parseInt(box.dataset.rows, 10) || 2);
   const grid = box.querySelector('.works');
   const tpl = grid ? getComputedStyle(grid).gridTemplateColumns : '';
   const cols = tpl ? tpl.trim().split(/\s+/).length : 2;
