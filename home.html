@@ -482,7 +482,7 @@ main{max-width:var(--max);margin:0 auto;padding:0 28px 46px;flex:1 0 auto;width:
 .lb-close:hover{background:rgba(255,255,255,.12)}
 
 @media (max-width:1100px){
-  .works{column-count:3}
+  .works{gap:12px}
 }
 @media (max-width:900px){
   .works{gap:10px}
@@ -1028,7 +1028,16 @@ const BLOCK = {
 
   works(b) {
     // order 是后台序号：数字越大越靠前，页面上不显示
-    const items = (b.items || []).slice().sort((x, y) => (y.order || 0) - (x.order || 0));
+    // 顺手做一次体检：视频没写 src 就降级成图片，图没写 cover 就兜底，避免点开空白
+    const raw = (b.items || []);
+    raw.forEach(w => {
+      if (w.type === 'video' && !w.src) console.warn('[works] 这条视频缺 src，已按图片处理：', w.title);
+      if (!w.cover) console.warn('[works] 这条作品缺 cover：', w.title);
+    });
+    const items = raw.map(w => Object.assign({}, w, {
+      type: (w.type === 'video' && w.src) ? 'video' : 'image',
+      cover: w.cover || 'images/sphere.jpg'
+    })).sort((x, y) => (y.order || 0) - (x.order || 0));
     const total = items.length;
     // 每页数量由 JS 按实际列数算（列数 × rowsPerPage）；pageSize 填了才强制使用
     const fixedSize = b.pageSize || 0;
@@ -1335,7 +1344,7 @@ function worksPerPage(box) {
 /* 瀑布流：桌面 4 列 / 平板 3 列 / 手机 2 列；
    作品按「最矮的一列」依次落下，图片保持自身比例，不裁切、不留内部空洞 */
 function worksColumns() {
-  return window.innerWidth > 1100 ? 4 : window.innerWidth > 900 ? 3 : 2;
+  return window.innerWidth > 900 ? 3 : 2;
 }
 
 function layoutWorks(box) {
@@ -1438,6 +1447,15 @@ function openLightbox(card) {
     v.autoplay = true;
     v.playsInline = true;
     v.loop = false;
+    // 外链失效时退回封面图，别留一块黑
+    v.addEventListener('error', () => {
+      lbBody.innerHTML = '';
+      const fb = new Image();
+      fb.src = card.dataset.cover || 'images/sphere.jpg';
+      fb.alt = card.dataset.title || '';
+      lbBody.appendChild(fb);
+      lbVideo = null;
+    }, { once: true });
     lbBody.appendChild(v);
     lbVideo = v;
   } else {
