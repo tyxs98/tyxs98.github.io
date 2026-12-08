@@ -1263,13 +1263,17 @@ async function loadArticles(box, page, q) {
       const hit = idx.filter(it => articleMatch(it, keyword, mode));
       const pages = Math.max(1, Math.ceil(hit.length / size));
       page = Math.min(Math.max(1, page), pages);
+      const oldP = box.dataset.page || '0';
       renderArticleRows(box, hit.slice((page - 1) * size, page * size));
       paintArticlesPager(box, page, pages);
+      revealPageTo(oldP, page, box.querySelector('.articles-rows'));
       box.querySelector('.articles-num').textContent = `找到 ${hit.length} 篇`;
     } else {
       const data = await loadJSON(src + '/page-' + page + '.json');
+      const oldP = box.dataset.page || '0';
       renderArticleRows(box, data.items);
       paintArticlesPager(box, data.page, data.pages);
+      revealPageTo(oldP, data.page, box.querySelector('.articles-rows'));
       box.querySelector('.articles-num').textContent = `共 ${data.total} 篇`;
     }
   } catch (err) {
@@ -1371,18 +1375,17 @@ async function loadWorks(box, page) {
   const src = box.dataset.src || 'data/works';
   try {
     const data = await loadJSON(src + '/page-' + page + '.json');
+    const oldPage = box.dataset.page || '0';
     box.querySelector('.works').innerHTML = data.items.map(workCardHTML).join('');
     paintWorksPager(box, data.page, data.pages);
     layoutWorks(box);
     armReveal(box.querySelector('.works'));
-    // 只预热「本页」的图，别的页等翻到再说
-    box.querySelectorAll('.work-card img').forEach(img => {
-      const s2 = img.getAttribute('src');
-      if (s2) { const warm = new Image(); warm.src = s2; }
-    });
+    revealPageTo(oldPage, data.page, box.querySelector('.works'));
     try { localStorage.setItem('rd:worksPage', String(data.page)); } catch (err) {}
   } catch (err) {
     console.error(err);
+    const c = box.querySelector('.pg-count');
+    if (c) c.textContent = '这一页没取到';
   }
 }
 
@@ -1414,6 +1417,29 @@ window.addEventListener('resize', () => {
     });
   }, 180);
 });
+
+/* 翻页后把新内容带回视野：否则换完页人还停在页底，看着像没反应 */
+function revealPageTo(oldPage, newPage, grid) {
+  if (!grid) return;
+  if (String(oldPage) === String(newPage)) return;
+  const top = grid.getBoundingClientRect().top + window.scrollY - 96;
+  if (window.scrollY > top + 24) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+}
+
+/* 数据可以提前取（总共几十 K）；图片仍然懒加载，用到才下 */
+function prefetchPages() {
+  const jobs = [];
+  document.querySelectorAll('.works-box').forEach(b => {
+    const src = b.dataset.src || 'data/works';
+    jobs.push(src + '/page-1.json', src + '/page-2.json');
+  });
+  document.querySelectorAll('.articles').forEach(b => {
+    const src = b.dataset.src || 'data/articles';
+    jobs.push(src + '/page-1.json', src + '/page-2.json', src + '/search.json');
+  });
+  const idle = window.requestIdleCallback || (fn => setTimeout(fn, 800));
+  idle(() => { jobs.forEach(u => { loadJSON(u).catch(() => {}); }); });
+}
 
 /* ---------- 栏目数据按需加载 ---------- */
 /* 分页模式靠 setActive 触发；桌面「非一页一栏」时靠滚动进入视野再取 */
@@ -1563,6 +1589,7 @@ mq.addEventListener('change', applyMode);
   }
 })();
 
+  prefetchPages();
 })(); /* boot 结束 */
 </script>
 </body>
