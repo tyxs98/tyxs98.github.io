@@ -1300,6 +1300,7 @@ mainEl.addEventListener('click', e => {
   const nav = e.target.closest('.articles-pager .pg-btn, .articles-pager .pg-prev, .articles-pager .pg-next');
   if (!nav) return;
   const box = nav.closest('.articles');
+  if (!box) return; /* 作品分页器复用了同一套 class，别串台 */
   const cur = parseInt(box.dataset.page, 10) || 1;
   const target = nav.classList.contains('pg-prev') ? cur - 1
     : nav.classList.contains('pg-next') ? cur + 1
