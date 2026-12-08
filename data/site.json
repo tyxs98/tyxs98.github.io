@@ -1,0 +1,275 @@
+{
+  "brand": {
+    "name": "RocDing",
+    "mark": "R",
+    "tagline": "一个普通人的折腾记录"
+  },
+  "theme": {
+    "a1": "#8b5cf6",
+    "a2": "#ec4899",
+    "a3": "#22d3ee"
+  },
+  "ui": {
+    "showTabBar": true,
+    "swipe": true,
+    "desktopNav": true,
+    "desktopPaged": true,
+    "navCta": false,
+    "reveal": true
+  },
+  "cta": {
+    "label": "随便逛逛",
+    "href": "#articles"
+  },
+  "sections": [
+    {
+      "id": "home",
+      "nav": "主页",
+      "icon": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+      "inTab": true,
+      "hidden": false,
+      "blocks": [
+        {
+          "type": "hero",
+          "eyebrow": "灯下 · 随手记",
+          "title": "光落在纸上",
+          "highlight": "字落在心里",
+          "desc": "我是 RocDing。白天在人海里赶路，夜里替自己点一盏灯：写字、拍照、拆些旧东西。这里不收藏答案，只收一路上捡到的光。",
+          "image": "images/portrait.jpg",
+          "chips": [
+            "夜色",
+            "微光",
+            "咖啡",
+            "旧物"
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "灯一盏",
+              "label": "夜里有光"
+            },
+            {
+              "value": "字几行",
+              "label": "随手记下"
+            },
+            {
+              "value": "茶半杯",
+              "label": "凉了再热"
+            },
+            {
+              "value": "路还长",
+              "label": "不急不赶"
+            }
+          ]
+        },
+        {
+          "type": "marquee",
+          "items": [
+            "折腾",
+            "拍照",
+            "咖啡",
+            "数码",
+            "电影",
+            "游戏",
+            "随手记"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "works",
+      "nav": "作品",
+      "icon": "M3 4h18v16H3zM9.5 9l6 3.5-6 3.5z",
+      "inTab": true,
+      "hidden": false,
+      "blocks": [
+        {
+          "type": "head",
+          "kicker": "WORKS · 图和片",
+          "title": "随手拍的和随手做的",
+          "desc": "照片、渲染图、几段短片都往这儿放。点开能放大看，视频直接播。"
+        },
+        {
+          "type": "works",
+          "rowsPerPage": 2,
+          "src": "data/works",
+          "pageSize": 6
+        }
+      ]
+    },
+    {
+      "id": "articles",
+      "nav": "文章",
+      "icon": "M7 3h7l4 4v14H7zM14 3v4h4M9.5 11.5h5M9.5 15.5h3",
+      "inTab": true,
+      "hidden": false,
+      "blocks": [
+        {
+          "type": "head",
+          "kicker": "NOTES · 随便记记",
+          "title": "攒了十篇，哪篇先看都行",
+          "desc": "都是些不过时的基础活，学会一次受用很久。我尽量讲得糙一点、好懂一点。"
+        },
+        {
+          "type": "articles",
+          "pageSize": 6,
+          "src": "data/articles"
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "nav": "应用",
+      "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18",
+      "inTab": true,
+      "hidden": false,
+      "blocks": [
+        {
+          "type": "head",
+          "kicker": "LINKS · 常逛的",
+          "title": "我平时都泡在哪些网站",
+          "desc": "干活的和摸鱼的都在下面，自己挑。"
+        },
+        {
+          "type": "apps",
+          "groups": [
+            {
+              "label": "看视频",
+              "items": [
+                {
+                  "name": "哔哩哔哩",
+                  "sub": "bilibili.com",
+                  "href": "https://www.bilibili.com",
+                  "icon": "images/icons/bilibili.png"
+                },
+                {
+                  "name": "腾讯视频",
+                  "sub": "v.qq.com",
+                  "href": "https://v.qq.com",
+                  "icon": "images/icons/tencent.png"
+                },
+                {
+                  "name": "优酷",
+                  "sub": "youku.com",
+                  "href": "https://www.youku.com",
+                  "icon": "images/icons/youku.png"
+                },
+                {
+                  "name": "抖音",
+                  "sub": "douyin.com",
+                  "href": "https://www.douyin.com",
+                  "icon": "images/icons/douyin.png"
+                }
+              ]
+            },
+            {
+              "label": "找图用",
+              "items": [
+                {
+                  "name": "Unsplash",
+                  "sub": "unsplash.com",
+                  "href": "https://unsplash.com",
+                  "icon": "images/icons/unsplash.png"
+                },
+                {
+                  "name": "花瓣",
+                  "sub": "huaban.com",
+                  "href": "https://huaban.com",
+                  "icon": ""
+                },
+                {
+                  "name": "500px",
+                  "sub": "500px.com",
+                  "href": "https://500px.com",
+                  "icon": ""
+                }
+              ]
+            },
+            {
+              "label": "冲浪和工具",
+              "items": [
+                {
+                  "name": "百度",
+                  "sub": "baidu.com",
+                  "href": "https://www.baidu.com",
+                  "icon": "images/icons/baidu.png"
+                },
+                {
+                  "name": "知乎",
+                  "sub": "zhihu.com",
+                  "href": "https://www.zhihu.com",
+                  "icon": "images/icons/zhihu.png"
+                },
+                {
+                  "name": "微博",
+                  "sub": "weibo.com",
+                  "href": "https://weibo.com",
+                  "icon": "images/icons/weibo.png"
+                },
+                {
+                  "name": "GitHub",
+                  "sub": "github.com",
+                  "href": "https://github.com",
+                  "icon": "images/icons/github.png"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insights",
+      "nav": "关于",
+      "icon": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6",
+      "inTab": true,
+      "hidden": false,
+      "blocks": [
+        {
+          "type": "head",
+          "kicker": "ABOUT · 灯下闲话",
+          "title": "把日子过成自己的样子",
+          "desc": "人间一趟，不过是眼里存点光，手里有点事。"
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "我是 RocDing。白天在人海里赶路，夜里在屏幕前点一盏灯，喜欢把旧东西拆开，看看里面到底藏着什么。",
+            "这里不放什么大道理，只攒些被反复嚼过的碎念。你若恰好路过，就当作是同路人递来的一盏清茶，喝完就走，不必道谢。"
+          ],
+          "asideTitle": "灯下，几件小事",
+          "aside": [
+            {
+              "title": "话留半句",
+              "desc": "说七分，留三分给风。懂的点头，不懂的摇头，都不打紧。"
+            },
+            {
+              "title": "词要焐热",
+              "desc": "再硬的道理，也先在掌心焐暖了再说，递出去才不烫人。"
+            },
+            {
+              "title": "灯要挑亮",
+              "desc": "错了就把灯芯挑一挑，照见自己的影子，也照亮下一步。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "copy": "© 2026 RocDing · 闲时写字，忙时生活",
+    "linkLabel": "友情链接",
+    "links": [
+      {
+        "label": "百度",
+        "href": "https://www.baidu.com"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com"
+      }
+    ]
+  }
+}
