@@ -1351,10 +1351,12 @@ function layoutWorks(box) {
   const grid = box && box.querySelector('.works');
   if (!grid) return;
   const cols = worksColumns();
-  // 先把卡片从旧列里摘出来，再删旧列（否则卡片会跟着列一起被删掉）
-  const cards = Array.from(grid.querySelectorAll('.work-card')).filter(c => !c.classList.contains('is-out'));
-  cards.forEach(c => grid.appendChild(c));
+  // 先把「全部」卡片（含当前页隐藏的）从旧列里摘出来，再删旧列，
+  // 否则隐藏的卡片会跟着列一起被删掉，翻两页就少几张
+  const allCards = Array.from(grid.querySelectorAll('.work-card'));
+  allCards.forEach(c => grid.appendChild(c));
   grid.querySelectorAll('.work-col').forEach(c => c.remove());
+  const cards = allCards.filter(c => !c.classList.contains('is-out'));
   const colEls = [];
   for (let i = 0; i < cols; i++) {
     const d = document.createElement('div');
