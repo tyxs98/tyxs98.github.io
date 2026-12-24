@@ -35,7 +35,7 @@
           "title": "光落在纸上",
           "highlight": "字落在心里",
           "desc": "我是 RocDing。白天在人海里赶路，夜里替自己点一盏灯：写字、拍照、拆些旧东西。这里不收藏答案，只收一路上捡到的光。",
-          "image": "images/portrait.jpg",
+          "image": "assets/images/portrait.jpg",
           "chips": [
             "夜色",
             "微光",
@@ -94,7 +94,7 @@
         {
           "type": "works",
           "rowsPerPage": 2,
-          "src": "data/works",
+          "src": "assets/data/works",
           "pageSize": 6
         }
       ]
@@ -115,7 +115,7 @@
         {
           "type": "articles",
           "pageSize": 6,
-          "src": "data/articles"
+          "src": "assets/data/articles"
         }
       ]
     },
@@ -142,25 +142,25 @@
                   "name": "哔哩哔哩",
                   "sub": "bilibili.com",
                   "href": "https://www.bilibili.com",
-                  "icon": "images/icons/bilibili.png"
+                  "icon": "assets/images/icons/bilibili.png"
                 },
                 {
                   "name": "腾讯视频",
                   "sub": "v.qq.com",
                   "href": "https://v.qq.com",
-                  "icon": "images/icons/tencent.png"
+                  "icon": "assets/images/icons/tencent.png"
                 },
                 {
                   "name": "优酷",
                   "sub": "youku.com",
                   "href": "https://www.youku.com",
-                  "icon": "images/icons/youku.png"
+                  "icon": "assets/images/icons/youku.png"
                 },
                 {
                   "name": "抖音",
                   "sub": "douyin.com",
                   "href": "https://www.douyin.com",
-                  "icon": "images/icons/douyin.png"
+                  "icon": "assets/images/icons/douyin.png"
                 }
               ]
             },
@@ -171,7 +171,7 @@
                   "name": "Unsplash",
                   "sub": "unsplash.com",
                   "href": "https://unsplash.com",
-                  "icon": "images/icons/unsplash.png"
+                  "icon": "assets/images/icons/unsplash.png"
                 },
                 {
                   "name": "花瓣",
@@ -194,25 +194,25 @@
                   "name": "百度",
                   "sub": "baidu.com",
                   "href": "https://www.baidu.com",
-                  "icon": "images/icons/baidu.png"
+                  "icon": "assets/images/icons/baidu.png"
                 },
                 {
                   "name": "知乎",
                   "sub": "zhihu.com",
                   "href": "https://www.zhihu.com",
-                  "icon": "images/icons/zhihu.png"
+                  "icon": "assets/images/icons/zhihu.png"
                 },
                 {
                   "name": "微博",
                   "sub": "weibo.com",
                   "href": "https://weibo.com",
-                  "icon": "images/icons/weibo.png"
+                  "icon": "assets/images/icons/weibo.png"
                 },
                 {
                   "name": "GitHub",
                   "sub": "github.com",
                   "href": "https://github.com",
-                  "icon": "images/icons/github.png"
+                  "icon": "assets/images/icons/github.png"
                 }
               ]
             }

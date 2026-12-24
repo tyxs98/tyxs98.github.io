@@ -15,7 +15,7 @@
       "type": "video",
       "title": "旧胶片里的笑",
       "tag": "短片 · 0:06",
-      "cover": "works/img/video-film.jpg",
+      "cover": "assets/works/img/video-film.jpg",
       "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4"
     },
     {
@@ -37,7 +37,7 @@
       "type": "video",
       "title": "风过野花",
       "tag": "短片 · 0:05",
-      "cover": "works/img/video-flower.jpg",
+      "cover": "assets/works/img/video-flower.jpg",
       "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
     },
     {
