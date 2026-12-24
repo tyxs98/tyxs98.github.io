@@ -1,0 +1,13 @@
+{
+  "app": "vdown",
+  "name": "Vdown 视频下载器",
+  "latest": "2.6",
+  "min_supported": "2.0.0",
+  "force_update": false,
+  "release_time": "2026-12-24",
+  "channel": "stable",
+  "notes": "2.6：左右分栏界面；启动自检自动补齐 yt-dlp / ffmpeg；全部清除同时重置下载记录；ffmpeg 更新改为静默检查。",
+  "download_url": "",
+  "sha256": "",
+  "self_url": "https://tyxs98.github.io/app/vdown/version.json"
+}
