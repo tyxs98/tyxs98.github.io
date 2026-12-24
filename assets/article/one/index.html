@@ -8,6 +8,10 @@
     var host = location.hostname.toLowerCase();
     if (host === 'tyxs98.github.io' || host === 'www.tyxs98.github.io') {
       location.replace('https://www.de88.cn' + location.pathname + location.search + location.hash);
+      return;
+    }
+    if (host === 'www.de88.cn' && location.protocol === 'http:') {
+      location.replace('https://www.de88.cn' + location.pathname + location.search + location.hash);
     }
   })();
 </script>
