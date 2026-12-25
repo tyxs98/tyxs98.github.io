@@ -544,7 +544,7 @@ main{max-width:var(--max);margin:0 auto;padding:0 28px 46px;flex:1 0 auto;width:
 /* ============================================================
    10b. 应用跳转卡片
    ============================================================ */
-.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .app-card{
   display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;
   border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);
@@ -567,7 +567,8 @@ main{max-width:var(--max);margin:0 auto;padding:0 28px 46px;flex:1 0 auto;width:
 .app-ico img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover}
 .app-txt{display:flex;flex-direction:column;min-width:0;gap:2px}
 .app-name{font-size:14.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.app-sub{font-size:11px;letter-spacing:.06em;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-sub{font-size:11px;letter-spacing:.03em;color:var(--faint);line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .app-arrow{margin-left:auto;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
   font-size:13px;color:var(--faint);border:1px solid rgba(255,255,255,.14);
   transition:color .3s ease,background .3s ease,transform .3s ease}
@@ -723,12 +724,12 @@ body.pointer-fine .spotlight{opacity:1}
   .ar-title{font-size:15px}
   .ar-desc{-webkit-line-clamp:2;font-size:12px}
   .ar-arrow{display:none}
-  .apps{grid-template-columns:1fr 1fr;gap:10px}
+  .apps{grid-template-columns:1fr;gap:10px}
   .app-card{padding:12px 13px;gap:10px;border-radius:15px}
   .app-ico{width:38px;height:38px;border-radius:11px}
   .app-ico b{font-size:15px}
   .app-name{font-size:13px}
-  .app-sub{font-size:9.5px}
+  .app-sub{font-size:10.5px}
   .app-arrow{display:none}
   .app-tag{display:none}
   .card-media{aspect-ratio:16/9.6}

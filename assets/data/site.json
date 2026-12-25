@@ -140,10 +140,10 @@
               "items": [
                 {
                   "name": "Vdown",
-                  "sub": "Windows · 下载工具",
-                  "desc": "支持下载的网站等",
+                  "sub": "Windows · 视频下载",
+                  "desc": "支持 YouTube、Bilibili、抖音、快手、小红书、TikTok、微博等 1000+ 网站的视频下载",
                   "href": "https://www.de88.cn/app/vdown/index.html",
-                  "icon": ""
+                  "icon": "assets/images/icons/vdown.png"
                 }
               ]
             },
