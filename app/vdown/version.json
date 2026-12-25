@@ -4,9 +4,15 @@
   "latest": "1.0.0",
   "min_supported": "1.0.0",
   "force_update": false,
-  "release_time": "2026-12-25",
+  "release_time": "2026-12-26",
   "channel": "stable",
-  "notes": "1.0.0：当前版本，功能持续完善中。",
+  "notes": "首个公开版本：粘贴链接即可下载，支持断点续传、多任务并行、多线程分片，缺少组件时一键修复。",
+  "light_url": "https://www.de88.cn/app/vdown/light/Vdown.exe",
+  "light_sha256": "59aa485127376a25a37134f6b1d6f52244cf5aa7f2fa604bb2cdf5c3ce56edb9",
+  "light_size": 13357859,
   "download_url": "https://www.de88.cn/app/vdown/index.html",
+  "file_url": "https://www.de88.cn/app/vdown/full/Vdown-1.0.0.zip",
+  "sha256": "1217dcbdf2abecb87e66662a7ca7431bb820eeb981590b84f9ae19b4a403ebe0",
+  "file_size": 13379070,
   "self_url": "https://tyxs98.github.io/app/vdown/version.json"
 }
