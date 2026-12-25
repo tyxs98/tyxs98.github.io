@@ -31,8 +31,18 @@
   .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.7}
   .item b{display:block;font-size:13px;margin-bottom:4px}
   .item span{color:var(--sub)}
+  .sites{margin-top:26px}
+  .sites h2{font-size:14px;margin:0 0 12px;letter-spacing:.5px}
+  .site-row{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;font-size:13px;line-height:1.75}
+  .tag{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:8px;
+       padding:2px 10px;font-size:12px;color:var(--sub)}
+  .site-row p{margin:0;color:var(--sub)}
+  .site-row b{color:var(--text);font-weight:600}
+  .note{margin-top:16px;font-size:12px;color:var(--sub);line-height:1.8;
+        border-top:1px solid var(--line);padding-top:14px}
   footer{margin-top:22px;text-align:center;font-size:12px;color:var(--sub)}
-  @media(max-width:560px){.grid{grid-template-columns:1fr}.card{padding:26px 20px}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}.card{padding:26px 20px}
+    .site-row{flex-direction:column;gap:4px}}
 </style>
 </head>
 <body>
@@ -54,7 +64,32 @@
         <div class="item"><b>断点续传</b><span>下载中断后右键「继续下载」接着来</span></div>
         <div class="item"><b>重复判定</b><span>记录 + 文件同时校验，已下过不重复下载</span></div>
         <div class="item"><b>多任务</b><span>可同时下多个，单任务可分片多线程</span></div>
-        <div class="item"><b>自动补齐组件</b><span>缺 yt-dlp / ffmpeg 时启动自动下载</span></div>
+        <div class="item"><b>自动补齐组件</b><span>缺 yt-dlp / ffmpeg 时启动提示一键修复</span></div>
+      </div>
+
+      <div class="sites">
+        <h2>支持下载的网站</h2>
+        <div class="site-row">
+          <span class="tag">国内</span>
+          <p><b>哔哩哔哩</b>（b23.tv 短链、番剧、多 P、弹幕可选）、<b>抖音</b>、<b>快手</b>、
+            <b>小红书</b>、<b>微博</b>、<b>西瓜视频</b>、<b>AcFun</b>、<b>知乎</b>视频、
+            <b>优酷</b>、<b>腾讯视频</b>、<b>爱奇艺</b>、<b>芒果 TV</b>、<b>网易云音乐</b>、<b>QQ 音乐</b></p>
+        </div>
+        <div class="site-row">
+          <span class="tag">国外</span>
+          <p><b>YouTube</b>（含 Shorts、播放列表）、<b>TikTok</b>、<b>X / Twitter</b>、
+            <b>Instagram</b>、<b>Facebook</b>、<b>Vimeo</b>、<b>Twitch</b>、<b>Dailymotion</b>、
+            <b>Reddit</b>、<b>Pinterest</b>、<b>TED</b>、<b>SoundCloud</b>、<b>Bandcamp</b></p>
+        </div>
+        <div class="site-row">
+          <span class="tag">更多</span>
+          <p>解析引擎基于 yt-dlp，官方支持 <b>1000+ 个站点</b>，贴入链接即自动识别；
+            也能直接喂视频直链（mp4 / m3u8）下载</p>
+        </div>
+        <div class="note">
+          说明：公开可播放的视频一般都能下载；需要登录、付费、会员或地区限制的内容可能失败，
+          遇到失败可先在设置里更新 yt-dlp 后重试。
+        </div>
       </div>
     </div>
     <footer>只保留最新版本；旧版本文件不再提供下载</footer>
