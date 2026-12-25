@@ -128,91 +128,42 @@
       "blocks": [
         {
           "type": "head",
-          "kicker": "LINKS · 常逛的",
-          "title": "我平时都泡在哪些网站",
-          "desc": "干活的和摸鱼的都在下面，自己挑。"
+          "kicker": "APPS · 我的应用",
+          "title": "我的应用",
+          "desc": "自己写的、自己用的，按平台摆好，能下的直接下。"
         },
         {
           "type": "apps",
           "groups": [
             {
-              "label": "看视频",
+              "label": "Windows",
               "items": [
                 {
-                  "name": "哔哩哔哩",
-                  "sub": "bilibili.com",
-                  "href": "https://www.bilibili.com",
-                  "icon": "assets/images/icons/bilibili.png"
-                },
-                {
-                  "name": "腾讯视频",
-                  "sub": "v.qq.com",
-                  "href": "https://v.qq.com",
-                  "icon": "assets/images/icons/tencent.png"
-                },
-                {
-                  "name": "优酷",
-                  "sub": "youku.com",
-                  "href": "https://www.youku.com",
-                  "icon": "assets/images/icons/youku.png"
-                },
-                {
-                  "name": "抖音",
-                  "sub": "douyin.com",
-                  "href": "https://www.douyin.com",
-                  "icon": "assets/images/icons/douyin.png"
-                }
-              ]
-            },
-            {
-              "label": "找图用",
-              "items": [
-                {
-                  "name": "Unsplash",
-                  "sub": "unsplash.com",
-                  "href": "https://unsplash.com",
-                  "icon": "assets/images/icons/unsplash.png"
-                },
-                {
-                  "name": "花瓣",
-                  "sub": "huaban.com",
-                  "href": "https://huaban.com",
-                  "icon": ""
-                },
-                {
-                  "name": "500px",
-                  "sub": "500px.com",
-                  "href": "https://500px.com",
+                  "name": "Vdown",
+                  "sub": "Windows · 下载工具",
+                  "desc": "支持下载的网站等",
+                  "href": "https://www.de88.cn/app/vdown/index.html",
                   "icon": ""
                 }
               ]
             },
             {
-              "label": "冲浪和工具",
+              "label": "安卓",
               "items": [
                 {
-                  "name": "百度",
-                  "sub": "baidu.com",
-                  "href": "https://www.baidu.com",
-                  "icon": "assets/images/icons/baidu.png"
-                },
+                  "placeholder": true,
+                  "name": "暂无",
+                  "desc": "还在憋着，别催"
+                }
+              ]
+            },
+            {
+              "label": "小程序",
+              "items": [
                 {
-                  "name": "知乎",
-                  "sub": "zhihu.com",
-                  "href": "https://www.zhihu.com",
-                  "icon": "assets/images/icons/zhihu.png"
-                },
-                {
-                  "name": "微博",
-                  "sub": "weibo.com",
-                  "href": "https://weibo.com",
-                  "icon": "assets/images/icons/weibo.png"
-                },
-                {
-                  "name": "GitHub",
-                  "sub": "github.com",
-                  "href": "https://github.com",
-                  "icon": "assets/images/icons/github.png"
+                  "placeholder": true,
+                  "name": "暂无",
+                  "desc": "还在憋着，别催"
                 }
               ]
             }
