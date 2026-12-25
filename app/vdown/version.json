@@ -1,18 +1,12 @@
 {
   "app": "vdown",
   "name": "Vdown 视频下载器",
-  "latest": "1.0.1",
+  "latest": "1.0.0",
   "min_supported": "1.0.0",
   "force_update": false,
   "release_time": "2026-12-25",
   "channel": "stable",
-  "notes": "1.0.1：改为单文件 exe，双击即用，无需启动脚本；软件自身更新支持进度条与自动重启。",
-  "light_url": "https://www.de88.cn/app/vdown/light/Vdown.exe",
-  "light_sha256": "ce17a84394f7dc4ba9e48795bba9c71fe13e6dd153fa1c74ddf7b5177daabf6b",
-  "light_size": 13336363,
+  "notes": "1.0.0：当前版本，功能持续完善中。",
   "download_url": "https://www.de88.cn/app/vdown/index.html",
-  "file_url": "https://www.de88.cn/app/vdown/full/Vdown-1.0.1.zip",
-  "sha256": "fcf292dc6062212a63b015e1b1a511f76f31bb0c7c8768cb762748be39f5c0e1",
-  "file_size": 13357859,
   "self_url": "https://tyxs98.github.io/app/vdown/version.json"
 }
