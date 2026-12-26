@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "updated": "2026-12-26",
   "components": {
     "yt-dlp": {
@@ -11,7 +11,29 @@
       "urls": [
         "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe",
         "https://gh-proxy.com/https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe",
-        "https://ghfast.top/https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe"
+        "https://ghfast.top/https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe",
+        "https://ghproxy.net/https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe"
+      ],
+      "variants": [
+        {
+          "pack": "exe",
+          "target": "yt-dlp.exe",
+          "urls": [
+            "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe",
+            "https://gh-proxy.com/https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe",
+            "https://ghfast.top/https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe",
+            "https://ghproxy.net/https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe"
+          ]
+        },
+        {
+          "pack": "exe",
+          "target": "yt-dlp.exe",
+          "urls": [
+            "https://gh-proxy.com/https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe",
+            "https://ghproxy.net/https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe",
+            "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe"
+          ]
+        }
       ]
     },
     "ffmpeg": {
@@ -25,6 +47,60 @@
         "https://www.de88.cn/app/vdown/ffmpeg/ffmpeg-exe.zip.002",
         "https://www.de88.cn/app/vdown/ffmpeg/ffmpeg-exe.zip.003",
         "https://www.de88.cn/app/vdown/ffmpeg/ffmpeg-exe.zip.004"
+      ],
+      "parts": [
+        [
+          "https://www.de88.cn/app/vdown/ffmpeg/ffmpeg-exe.zip.001",
+          "https://raw.githubusercontent.com/tyxs98/tyxs98.github.io/main/app/vdown/ffmpeg/ffmpeg-exe.zip.001"
+        ],
+        [
+          "https://www.de88.cn/app/vdown/ffmpeg/ffmpeg-exe.zip.002",
+          "https://raw.githubusercontent.com/tyxs98/tyxs98.github.io/main/app/vdown/ffmpeg/ffmpeg-exe.zip.002"
+        ],
+        [
+          "https://www.de88.cn/app/vdown/ffmpeg/ffmpeg-exe.zip.003",
+          "https://raw.githubusercontent.com/tyxs98/tyxs98.github.io/main/app/vdown/ffmpeg/ffmpeg-exe.zip.003"
+        ],
+        [
+          "https://www.de88.cn/app/vdown/ffmpeg/ffmpeg-exe.zip.004",
+          "https://raw.githubusercontent.com/tyxs98/tyxs98.github.io/main/app/vdown/ffmpeg/ffmpeg-exe.zip.004"
+        ]
+      ],
+      "variants": [
+        {
+          "pack": "parts",
+          "target": "ffmpeg.exe",
+          "parts": [
+            [
+              "https://www.de88.cn/app/vdown/ffmpeg/ffmpeg-exe.zip.001",
+              "https://raw.githubusercontent.com/tyxs98/tyxs98.github.io/main/app/vdown/ffmpeg/ffmpeg-exe.zip.001"
+            ],
+            [
+              "https://www.de88.cn/app/vdown/ffmpeg/ffmpeg-exe.zip.002",
+              "https://raw.githubusercontent.com/tyxs98/tyxs98.github.io/main/app/vdown/ffmpeg/ffmpeg-exe.zip.002"
+            ],
+            [
+              "https://www.de88.cn/app/vdown/ffmpeg/ffmpeg-exe.zip.003",
+              "https://raw.githubusercontent.com/tyxs98/tyxs98.github.io/main/app/vdown/ffmpeg/ffmpeg-exe.zip.003"
+            ],
+            [
+              "https://www.de88.cn/app/vdown/ffmpeg/ffmpeg-exe.zip.004",
+              "https://raw.githubusercontent.com/tyxs98/tyxs98.github.io/main/app/vdown/ffmpeg/ffmpeg-exe.zip.004"
+            ]
+          ],
+          "version": "7.1"
+        },
+        {
+          "pack": "zip",
+          "target": "ffmpeg.exe",
+          "min_size": 20971520,
+          "urls": [
+            "https://gh-proxy.com/https://github.com/GyanD/codexffmpeg/releases/download/7.1/ffmpeg-7.1-essentials_build.zip",
+            "https://ghfast.top/https://github.com/GyanD/codexffmpeg/releases/download/7.1/ffmpeg-7.1-essentials_build.zip",
+            "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip"
+          ],
+          "version": "7.1"
+        }
       ]
     }
   }
