@@ -6,13 +6,13 @@
   "force_update": false,
   "release_time": "2026-12-26",
   "channel": "stable",
-  "notes": "全量包内含 ffmpeg(7.1 精简版) 与 yt-dlp，解压即用；组件修复更快",
+  "notes": "组件修复可立即取消；设置与记录移出 cache；界面不再显示任何下载源与链接",
   "light_url": "https://www.de88.cn/app/vdown/light/Vdown.exe",
-  "light_sha256": "92be1c8b420f2c2053f6294c1f803e51d089a5bb4a6560ab31cd915c46ffbc1b",
-  "light_size": 13795260,
+  "light_sha256": "f0ec7635b529c094f0f9959424d8f91203ae6aa6bdb1e4b1eb064f3c4ec19cce",
+  "light_size": 13794151,
   "download_url": "https://www.de88.cn/app/vdown/index.html",
   "file_url": "https://github.com/tyxs98/tyxs98.github.io/releases/download/v1.0.0/Vdown-1.0.0.zip",
-  "sha256": "a040a7d678bd23d0c23e661586878010d3a2847a27ee78b7a26295212d7ef581",
-  "file_size": 62828116,
+  "sha256": "694eecf911e37493d2fdf68960199e932d2da9ac54dc3652628b7c0b136c4dcf",
+  "file_size": 62827230,
   "self_url": "https://tyxs98.github.io/app/vdown/version.json"
 }
