@@ -6,13 +6,13 @@
   "force_update": false,
   "release_time": "2026-12-26",
   "channel": "stable",
-  "notes": "全量包内置 yt-dlp 2026.12.12（最新）",
+  "notes": "组件更新改为读取 components.json，支持 exe / zip / 分卷三种打包方式",
   "light_url": "https://www.de88.cn/app/vdown/light/Vdown.exe",
-  "light_sha256": "3bc263e8a0544fdc90ed9fc6bbe19f4c204cf2d5bbc6d56840bb5314c708fcd1",
-  "light_size": 13796427,
+  "light_sha256": "37b1933c1ab060f238888d66822542fe95121449fd974a149cc837ad1824300c",
+  "light_size": 13800938,
   "download_url": "https://www.de88.cn/app/vdown/index.html",
   "file_url": "https://github.com/tyxs98/tyxs98.github.io/releases/download/v1.0.0/Vdown-1.0.0.zip",
-  "sha256": "c5449cdb4f6627a47887817f5d8095fa6618fdd81e9ba4a608d7959866a50bc8",
-  "file_size": 68294572,
+  "sha256": "c9f466a95308013bb87cba6fdd618a2b4b1db4170e32c7a72b6502879adf3a77",
+  "file_size": 68298656,
   "self_url": "https://tyxs98.github.io/app/vdown/version.json"
 }
