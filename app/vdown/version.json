@@ -6,13 +6,13 @@
   "force_update": false,
   "release_time": "2026-12-26",
   "channel": "stable",
-  "notes": "组件修复提速；修复缺少组件时点取消后无法操作；关于页加反馈群",
+  "notes": "全量包内含 ffmpeg(精简版) 与 yt-dlp；组件修复更快",
   "light_url": "https://www.de88.cn/app/vdown/light/Vdown.exe",
-  "light_sha256": "e4de32545aed691a13e8dce9bda8227d41455ea871f411fd5bebd22de2e96b5e",
-  "light_size": 13796210,
+  "light_sha256": "744e6d35a6cf7b953e98f4ff407d563376d60f1c216a726fd681f39eaac8f88f",
+  "light_size": 13795631,
   "download_url": "https://www.de88.cn/app/vdown/index.html",
   "file_url": "https://www.de88.cn/app/vdown/full/Vdown-1.0.0.zip",
-  "sha256": "faa90aad16c91b93c4e1d199a10a94216da4c0384f1631dd1f021606ad5ea93a",
-  "file_size": 13816600,
+  "sha256": "ca04efd32767806ddc0e4eda5cfdee8dc3dd166659a3f3a3ad641a7cb5a89268",
+  "file_size": 69857820,
   "self_url": "https://tyxs98.github.io/app/vdown/version.json"
 }
