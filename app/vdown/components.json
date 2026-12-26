@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "updated": "2026-12-26",
+  "components": {
+    "yt-dlp": {
+      "version": "2026.12.12",
+      "pack": "exe",
+      "target": "yt-dlp.exe",
+      "size": 23676803,
+      "min_size": 5242880,
+      "urls": [
+        "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe",
+        "https://gh-proxy.com/https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe",
+        "https://ghfast.top/https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe"
+      ]
+    },
+    "ffmpeg": {
+      "version": "7.1",
+      "pack": "parts",
+      "target": "ffmpeg.exe",
+      "size": 31052034,
+      "min_size": 20971520,
+      "urls": [
+        "https://www.de88.cn/app/vdown/ffmpeg/ffmpeg-exe.zip.001",
+        "https://www.de88.cn/app/vdown/ffmpeg/ffmpeg-exe.zip.002",
+        "https://www.de88.cn/app/vdown/ffmpeg/ffmpeg-exe.zip.003",
+        "https://www.de88.cn/app/vdown/ffmpeg/ffmpeg-exe.zip.004"
+      ]
+    }
+  }
+}
