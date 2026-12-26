@@ -6,13 +6,13 @@
   "force_update": false,
   "release_time": "2026-12-26",
   "channel": "stable",
-  "notes": "首个公开版本：粘贴链接即可下载，支持断点续传、多任务并行、多线程分片，缺少组件时一键修复。",
+  "notes": "组件修复提速；修复缺少组件时点取消后无法操作；关于页加反馈群",
   "light_url": "https://www.de88.cn/app/vdown/light/Vdown.exe",
-  "light_sha256": "59aa485127376a25a37134f6b1d6f52244cf5aa7f2fa604bb2cdf5c3ce56edb9",
-  "light_size": 13357859,
+  "light_sha256": "e4de32545aed691a13e8dce9bda8227d41455ea871f411fd5bebd22de2e96b5e",
+  "light_size": 13796210,
   "download_url": "https://www.de88.cn/app/vdown/index.html",
   "file_url": "https://www.de88.cn/app/vdown/full/Vdown-1.0.0.zip",
-  "sha256": "1217dcbdf2abecb87e66662a7ca7431bb820eeb981590b84f9ae19b4a403ebe0",
-  "file_size": 13379070,
+  "sha256": "faa90aad16c91b93c4e1d199a10a94216da4c0384f1631dd1f021606ad5ea93a",
+  "file_size": 13816600,
   "self_url": "https://tyxs98.github.io/app/vdown/version.json"
 }
