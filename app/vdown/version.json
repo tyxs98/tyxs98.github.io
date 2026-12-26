@@ -8,11 +8,11 @@
   "channel": "stable",
   "notes": "组件修复可立即取消；设置与记录移出 cache；界面不再显示任何下载源与链接",
   "light_url": "https://www.de88.cn/app/vdown/light/Vdown.exe",
-  "light_sha256": "f0ec7635b529c094f0f9959424d8f91203ae6aa6bdb1e4b1eb064f3c4ec19cce",
-  "light_size": 13794151,
+  "light_sha256": "75e3ab70cbbfceb65b5210691f8e1d1378728dc3d9af7f9b87f3ad233696de97",
+  "light_size": 13795135,
   "download_url": "https://www.de88.cn/app/vdown/index.html",
   "file_url": "https://github.com/tyxs98/tyxs98.github.io/releases/download/v1.0.0/Vdown-1.0.0.zip",
-  "sha256": "694eecf911e37493d2fdf68960199e932d2da9ac54dc3652628b7c0b136c4dcf",
-  "file_size": 62827230,
+  "sha256": "bf5eb0771bf82b2751858a35b456b86141edd6e5436ef827dcc9a1224cf423f4",
+  "file_size": 62827930,
   "self_url": "https://tyxs98.github.io/app/vdown/version.json"
 }
